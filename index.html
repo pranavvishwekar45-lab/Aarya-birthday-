@@ -40,6 +40,190 @@ h1,h2{
   color:#b87c8d;
 }
 
+p{color:#555;line-height:1.8;}
+
+.card{
+  background:#fff;
+  border-radius:22px;
+  padding:30px;
+  box-shadow:0 15px 30px rgba(0,0,0,.06);
+}
+
+/* Navigation */
+.nav{
+  margin-top:30px;
+  display:flex;
+  justify-content:space-between;
+}
+
+.btn{
+  background:#f1b8c8;
+  color:#fff;
+  border:none;
+  padding:12px 24px;
+  border-radius:30px;
+}
+
+.btn.secondary{background:#e8cfd7;}
+
+/* Highlight message */
+.message{
+  background:linear-gradient(180deg,#fff0f6,#ffffff);
+  border:2px dashed #f1b8c8;
+}
+
+/* Cake */
+.candles{
+  font-size:28px;
+  letter-spacing:6px;
+  animation:flicker 1.2s infinite;
+}
+
+@keyframes flicker{50%{opacity:.6;}}
+
+.cake{font-size:90px;margin:10px 0;}
+
+.big21{
+  font-size:90px;
+  font-family:'Comic Sans MS','Playfair Display',serif;
+  color:#c88ea7;
+  opacity:0;
+  transform:translateY(-80px);
+  transition:all 2s ease;
+  cursor:pointer;
+}
+
+.big21.show{
+  opacity:1;
+  transform:translateY(0);
+}
+
+/* Popups */
+.popup{
+  position:fixed;
+  top:50%;
+  left:50%;
+  transform:translate(-50%,-50%);
+  background:#fff;
+  padding:25px;
+  border-radius:20px;
+  box-shadow:0 15px 30px rgba(0,0,0,.15);
+  display:none;
+  z-index:10;
+}
+
+/* Hearts */
+.heart, .sparkle, .butterfly{
+  position:fixed;
+  bottom:-20px;
+  animation:float 7s linear infinite;
+}
+
+@keyframes float{
+  to{transform:translateY(-110vh);opacity:0;}
+}
+</style>
+</head>
+
+<body>
+
+<div class="popup" id="tap21">
+  <p><strong>You are very strong and cool person.<br>
+  Thanks for showing me your unseen side 🫠</strong></p>
+</div>
+
+<div class="popup" id="longPress">
+  <p><strong>You will always have me as your cheerleader. ✨</strong></p>
+</div>
+
+<!-- Slides -->
+<div class="slide active">
+  <h1>Happy Birthday<br>Aarya 🌻🤍</h1>
+  <p>Soft hearts deserve gentle celebrations</p>
+  <div class="nav"><span></span><button class="btn" onclick="next()">Next ➡️</button></div>
+</div>
+
+<div class="slide">
+  <div class="card message">
+    <p><strong>
+      Many Many Happy returns of the day to the most beautiful kind woman.<br><br>
+      Happy Birthday Aarya ✨🌻🤍<br><br>
+      Let’s celebrate this together!! 🥳🥂
+    </strong></p>
+  </div>
+  <div class="nav"><button class="btn secondary" onclick="back()">⬅️ Back</button><button class="btn" onclick="next()">Next ➡️</button></div>
+</div>
+
+<div class="slide">
+  <div class="card">
+    <p>
+      Just like <strong>Namjoon</strong> — calm, thoughtful,<br>
+      soft yet strong 🤍<br><br>
+      A presence that feels like home.
+    </p>
+  </div>
+  <div class="nav"><button class="btn secondary" onclick="back()">⬅️ Back</button><button class="btn" onclick="next()">Next ➡️</button></div>
+</div>
+
+<div class="slide">
+  <div class="candles" id="candles">🕯️ 🕯️ 🕯️</div>
+  <div class="cake">🎂</div>
+  <div class="big21" id="big21">21</div>
+  <button class="btn" onclick="blow()">Tap to blow candles 💨</button>
+  <div class="nav"><button class="btn secondary" onclick="back()">⬅️ Back</button><button class="btn" id="afterCake" onclick="next()" style="visibility:hidden;">Next ➡️</button></div>
+</div>
+
+<div class="slide">
+  <div class="card">
+    <p>There’s a surprise waiting for you <strong>after your exams</strong> ✨</p>
+  </div>
+  <div class="nav"><button class="btn secondary" onclick="back()">⬅️ Back</button><button class="btn" onclick="next()">Next ➡️</button></div>
+</div>
+
+<div class="slide">
+  <div class="card">
+    <p>Lots of love,<br><strong>Pranav</strong> 🤍<br>Hope it made you smile 🌻</p>
+  </div>
+</div>
+
+<script>
+let i=0;
+const slides=document.querySelectorAll('.slide');
+
+function show(){slides.forEach(s=>s.classList.remove('active'));slides[i].classList.add('active');}
+function next(){if(i<slides.length-1){i++;show();}}
+function back(){if(i>0){i--;show();}}
+
+function blow(){
+  candles.style.display='none';
+  big21.classList.add('show');
+  afterCake.style.visibility='visible';
+}
+
+big21.onclick=()=>{tap21.style.display='block';setTimeout(()=>tap21.style.display='none',3000);};
+
+let pressTimer;
+document.body.addEventListener('touchstart',()=>{pressTimer=setTimeout(()=>{longPress.style.display='block';setTimeout(()=>longPress.style.display='none',3000);},800);});
+document.body.addEventListener('touchend',()=>clearTimeout(pressTimer));
+
+setInterval(()=>{
+  const s=document.createElement('div');
+  s.className=Math.random()>0.5?'sparkle':'butterfly';
+  s.innerHTML=Math.random()>0.5?'✨':'🦋';
+  s.style.left=Math.random()*100+'vw';
+  document.body.appendChild(s);
+  setTimeout(()=>s.remove(),7000);
+},900);
+</script>
+
+</body>
+</html>
+
+h1,h2{
+  font-family:'Playfair Display',serif;
+  color:#b87c8d;
+}
+
 p{
   color:#555;
   line-height:1.8;
